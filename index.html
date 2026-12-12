@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>আমার শিট</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0b0d14;--bar:#12151f;--line:#232838;--tx:#eceef6;--mu:#7d86a0;--a1:#7c5cff;--a2:#22d3ee;--sel:#1a2140;--dn:#ff5d73;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f4fb;--bar:#fff;--line:#e0e3f0;--tx:#1a1d2e;--mu:#6b7390;--sel:#e8e4ff}}
+:root[data-theme="dark"]{--bg:#0b0d14;--bar:#12151f;--line:#232838;--tx:#eceef6;--mu:#7d86a0;--sel:#1a2140}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font:14px system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.top{padding:10px 14px;display:flex;align-items:center;gap:10px}
+.top b{font-size:16px;flex:1;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.3px}
+.top span{font-size:11px;color:var(--mu)}
+.wrap{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;margin:0 8px;border:1px solid var(--line);border-radius:14px;background:var(--bar)}
+table{border-collapse:separate;border-spacing:0;min-width:100%}
+th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:0;min-width:120px;height:36px}
+tr:nth-child(even) td:not(.rn){background:#ffffff06}
+th{position:sticky;top:0;z-index:2;background:var(--bar)}
+th.rn,td.rn{min-width:38px;width:38px;position:sticky;left:0;z-index:1;background:var(--bar);text-align:center;color:var(--mu);font-size:11px}
+th.rn{z-index:3}
+th .l{font-size:10px;font-weight:800;text-align:center;line-height:12px;padding-top:3px;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+input{width:100%;height:100%;border:0;background:transparent;color:var(--tx);font:inherit;padding:0 8px;outline:0}
+th input{font-weight:700;height:24px;font-size:13px}
+td.on{background:var(--sel)!important;box-shadow:inset 0 0 0 2px var(--a1)}
+.tb{display:flex;justify-content:space-around;gap:2px;padding:6px 6px 8px;margin:8px 8px 6px;background:var(--bar);border:1px solid var(--line);border-radius:18px}
+.tb button{flex:1;border:0;background:none;color:var(--tx);font:600 10px inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;border-radius:12px;cursor:pointer}
+.tb button i{font-style:normal;font-size:19px;line-height:22px}
+.tb button:active{background:var(--sel)}
+.tb .p i{background:linear-gradient(135deg,var(--a1),var(--a2));border-radius:12px;padding:2px 12px;font-size:17px}
+.tb .d{color:var(--dn)}
+#msg{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
+#msg.s{opacity:1}
+#box{display:none;position:fixed;inset:0;background:#000b;z-index:9;padding:16px;align-items:center;justify-content:center}
+#box.s{display:flex}
+#box>div{background:var(--bar);border:1px solid var(--line);border-radius:18px;padding:16px;width:100%;max-width:480px;display:flex;flex-direction:column;gap:10px}
+textarea{width:100%;height:150px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:10px;font:13px monospace;outline:0}
+.bt{border:0;border-radius:12px;padding:11px;font:700 14px inherit;font-family:inherit;color:#fff;background:linear-gradient(90deg,var(--a1),var(--a2));cursor:pointer}
+.bt.n{background:var(--line);color:var(--tx)}
+</style>
+</head>
+<body>
+<div class="top"><b>▦ আমার শিট</b><span>অটো সেভ ✓</span></div>
+<div class="wrap"><table id="t"></table></div>
+<div class="tb">
+<button id="bp" class="p"><i>📋</i>পেস্ট</button>
+<button id="ac"><i>▥</i>+কলাম</button>
+<button id="ar"><i>▤</i>+সারি</button>
+<button id="dc" class="d"><i>⊟</i>−কলাম</button>
+<button id="dr" class="d"><i>⊖</i>−সারি</button>
+<button id="bu"><i>↩️</i>Undo</button>
+<button id="cp"><i>📤</i>কপি</button>
+<button id="cl"><i>🧹</i>খালি</button>
+</div>
+<div id="box"><div><b>এখানে পেস্ট করুন</b><span style="color:var(--mu);font-size:12px">কলাম গুলো ট্যাব দিয়ে আলাদা থাকলে নিজে নিজে আলাদা কলামে বসবে। বর্তমান সিলেক্ট করা ঘর থেকে শুরু হবে।</span><textarea id="ta"></textarea><div style="display:flex;gap:8px"><button class="bt" id="ok" style="flex:1">✅ বসান</button><button class="bt n" id="no">বাতিল</button></div></div></div>
+<div id="msg"></div>
+<script>
+var K="sheet_v1",S={h:[],r:[]},sel=[0,0],prev=null,tm;
+function def(){S={h:["A","B","C","D","E","F"],r:[]};for(var i=0;i<40;i++)S.r.push(["","","","","",""])}
+try{var x=localStorage.getItem(K);if(x)S=JSON.parse(x)}catch(e){}
+if(!S.h||!S.h.length)def();
+function save(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},250)}
+function snap(){prev=JSON.stringify(S)}
+function toast(t){var m=document.getElementById("msg");m.textContent=t;m.className="s";setTimeout(function(){m.className=""},1600)}
+function L(i){var s="";i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s}
+function esc(v){return String(v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function fit(){var n=S.h.length;S.r.forEach(function(r){while(r.length<n)r.push("")})}
+function render(f){
+fit();var h='<tr><th class="rn"></th>';
+S.h.forEach(function(n,c){h+='<th><div class="l">'+L(c)+'</div><input data-h="'+c+'" value="'+esc(n)+'"></th>'});
+h+="</tr>";
+S.r.forEach(function(r,i){h+='<tr><td class="rn">'+(i+1)+"</td>";r.forEach(function(v,c){h+='<td'+(sel[0]==i&&sel[1]==c?' class="on"':'')+'><input data-r="'+i+'" data-c="'+c+'" value="'+esc(v)+'" autocomplete="off" autocapitalize="off" spellcheck="false"></td>'});h+="</tr>"});
+document.getElementById("t").innerHTML=h;
+if(f){var e=document.querySelector('input[data-r="'+sel[0]+'"][data-c="'+sel[1]+'"]');if(e)e.focus()}
+}
+function mark(i,c){var o=document.querySelector("td.on");if(o)o.className="";sel=[i,c];var e=document.querySelector('input[data-r="'+i+'"][data-c="'+c+'"]');if(e)e.parentNode.className="on"}
+function fill(txt){
+var rows=txt.replace(/\r/g,"").replace(/\n$/,"").split("\n");if(!rows.length)return;
+snap();
+rows.forEach(function(line,i){var cells=line.split("\t");var R=sel[0]+i;
+while(S.r.length<=R)S.r.push([]);
+cells.forEach(function(v,j){var C=sel[1]+j;
+while(S.h.length<=C){S.h.push(L(S.h.length));}
+fit();S.r[R][C]=v})});
+fit();save();render(true);toast("✅ "+rows.length+" সারি বসেছে")}
+var T=document.getElementById("t");
+T.addEventListener("focusin",function(e){var d=e.target.dataset;if(d.r!==undefined)mark(+d.r,+d.c)});
+T.addEventListener("input",function(e){var d=e.target.dataset;if(d.h!==undefined)S.h[+d.h]=e.target.value;else if(d.r!==undefined)S.r[+d.r][+d.c]=e.target.value;save()});
+T.addEventListener("paste",function(e){var d=e.target.dataset;if(d.r===undefined)return;
+var t=(e.clipboardData||window.clipboardData).getData("text");
+if(t.indexOf("\t")>-1||t.indexOf("\n")>-1){e.preventDefault();sel=[+d.r,+d.c];fill(t)}});
+T.addEventListener("keydown",function(e){var d=e.target.dataset;if(d.r===undefined||e.key!=="Enter")return;
+e.preventDefault();var n=document.querySelector('input[data-r="'+(+d.r+1)+'"][data-c="'+d.c+'"]');if(n)n.focus();else{snap();S.r.push([]);fit();save();sel=[+d.r+1,+d.c];render(true)}});
+function $(i){return document.getElementById(i)}
+$("ac").onclick=function(){snap();S.h.push(L(S.h.length));fit();save();render();toast("কলাম যোগ হয়েছে")};
+$("dc").onclick=function(){if(S.h.length<2)return;snap();var c=Math.min(sel[1],S.h.length-1);S.h.splice(c,1);S.r.forEach(function(r){r.splice(c,1)});sel[1]=Math.max(0,c-1);save();render();toast("কলাম মুছেছে, চাইলে Undo")};
+$("ar").onclick=function(){snap();S.r.splice(sel[0]+1,0,[]);fit();save();render();toast("সারি যোগ হয়েছে")};
+$("dr").onclick=function(){if(S.r.length<2)return;snap();S.r.splice(sel[0],1);sel[0]=Math.min(sel[0],S.r.length-1);save();render();toast("সারি মুছেছে, চাইলে Undo")};
+$("bu").onclick=function(){if(!prev){toast("Undo করার কিছু নেই");return}S=JSON.parse(prev);prev=null;save();render();toast("↩️ ফেরানো হয়েছে")};
+$("cl").onclick=function(){snap();var n=S.h.length;S.r=S.r.map(function(){return new Array(n).fill("")});save();render();toast("সব খালি, চাইলে Undo")};
+$("cp").onclick=function(){var t=[S.h.join("\t")].concat(S.r.map(function(r){return r.join("\t")})).join("\n");
+var ta=$("ta");ta.value=t;$("box").className="s";ta.select();try{document.execCommand("copy");toast("📋 কপি হয়েছে")}catch(e){}};
+$("bp").onclick=function(){$("ta").value="";$("box").className="s";$("ta").focus();$("ok").style.display=""};
+$("ok").onclick=function(){var t=$("ta").value;$("box").className="";if(t)fill(t)};
+$("no").onclick=function(){$("box").className=""};
+render();
+</script>
+</body>
+</html>
